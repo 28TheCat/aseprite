@@ -43,6 +43,9 @@ jobs:
       - name: Build
         shell: bash
         run: cmake --build build --target aseprite
+      - name: Collect Windows runtime dependencies
+        shell: pwsh
+        run: ./.github/scripts/collect-runtime.ps1
       - name: Package portable files
         shell: pwsh
         run: |
