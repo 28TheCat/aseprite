@@ -22,12 +22,18 @@
         file_linux="NotoSansCJK-Regular.ttc">
     <fallback font="Unicode Korean" />
   </font>
+  <font name="Noto Sans CJK SC"
+        type="truetype"
+        file="NotoSansCJKsc-Regular.otf">
+    <fallback font="Unicode Japanese" size="8" />
+  </font>
+
   <font name="Unicode"
         type="truetype"
         file_win="Arial.ttf"
         file_mac="Arial Unicode.ttf"
         file_linux="DejaVuSans.ttf">
-    <fallback font="Unicode Japanese" size="8" />
+    <fallback font="Noto Sans CJK SC" size="8" />
   </font>
 
   <font name="Aseprite"
