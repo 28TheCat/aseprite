@@ -1,0 +1,60 @@
+name: Windows portable package
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: aseprite/get-ninja@main
+      - uses: TheMrMilchmann/setup-msvc-dev@v4
+        with:
+          arch: x64
+      - name: Download Skia and Chinese font
+        shell: bash
+        run: |
+          skia_url=$(source laf/misc/skia-url.sh | xargs)
+          curl --fail --retry 3 --ssl-revoke-best-effort -L -o skia.zip "$skia_url"
+          unzip -q skia.zip -d skia
+          curl --fail --retry 3 --ssl-revoke-best-effort -L -o data/fonts/NotoSansCJKsc-Regular.otf https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/OTF/SimplifiedChinese/NotoSansCJKsc-Regular.otf
+          curl --fail --retry 3 --ssl-revoke-best-effort -L -o data/fonts/Noto-CJK-OFL.txt https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/LICENSE
+      - name: Configure
+        shell: bash
+        run: |
+          cmake -S . -B build -G Ninja \
+            -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+            -DLAF_BACKEND=skia \
+            -DSKIA_DIR="$(realpath skia)" \
+            -DSKIA_LIBRARY_DIR="$(realpath skia/out/Release-x64)" \
+            -DENABLE_TESTS=OFF -DENABLE_CCACHE=OFF
+      - name: Build
+        shell: bash
+        run: cmake --build build --target aseprite
+      - name: Package portable files
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $bin = 'build/bin'
+          foreach ($path in @("$bin/aseprite.exe", "$bin/data/strings/zh_Hans.ini", "$bin/data/fonts/NotoSansCJKsc-Regular.otf")) {
+            if (!(Test-Path $path)) { throw "Missing package file: $path" }
+          }
+          New-Item -ItemType Directory -Force package | Out-Null
+          Copy-Item "$bin/aseprite.exe" package/
+          Copy-Item "$bin/data" package/ -Recurse
+          Get-ChildItem $bin -Filter '*.dll' | Copy-Item -Destination package/
+          Copy-Item EULA.txt package/
+          Compress-Archive -Path package/* -DestinationPath Aseprite-Windows-x64.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Aseprite-Windows-x64
+          path: Aseprite-Windows-x64.zip
