@@ -40,14 +40,14 @@
         type="spritesheet"
         descent="2"
         file="aseprite_font.png">
-    <fallback font="Unicode" size="14" />
+    <fallback font="Noto Sans CJK SC" size="14" />
   </font>
 
   <font name="Aseprite Mini"
         type="spritesheet"
         descent="1"
         file="aseprite_mini.png">
-    <fallback font="Unicode" size="10" />
+    <fallback font="Noto Sans CJK SC" size="10" />
   </font>
 
 </fonts>
