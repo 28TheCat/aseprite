@@ -151,7 +151,7 @@
 
   <global>
     <section id="general">
-      <option id="language" type="std::string" default="&quot;en&quot;" />
+      <option id="language" type="std::string" default="&quot;zh_Hans&quot;" />
       <option id="screen_scale" type="int" default="0" />
       <option id="ui_scale" type="int" default="1" />
       <option id="gpu_acceleration" type="bool" default="false" />
@@ -238,7 +238,7 @@
       <option id="play_subtags" type="bool" default="true" />
     </section>
     <section id="theme">
-      <option id="selected" type="std::string" default="&quot;default&quot;" />
+      <option id="selected" type="std::string" default="&quot;universal-pixel-light&quot;" />
       <option id="font" type="std::string" />
       <option id="mini_font" type="std::string" />
     </section>

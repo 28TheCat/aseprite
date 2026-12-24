@@ -1448,7 +1448,7 @@ private:
       // Temporarily set the language preference to an empty string
       // to avoid setCurrentLanguage ignoring the change.
       m_pref.general.language("");
-      Strings::instance()->setCurrentLanguage(Strings::kDefLanguage);
+      Strings::instance()->setCurrentLanguage(m_pref.general.language.defaultValue());
 
       // Language reset
       refillLanguages();

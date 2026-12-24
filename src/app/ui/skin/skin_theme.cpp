@@ -408,10 +408,11 @@ void SkinTheme::onRegenerateTheme()
 
   // First we load the skin from default theme, which is more proper
   // to have every single needed skin part/color/dimension.
-  loadAll(pref.theme.selected.defaultValue(), &backward);
+  const std::string baseTheme = "default";
+  loadAll(baseTheme, &backward);
 
   // Then we load the selected theme to redefine default theme parts.
-  if (pref.theme.selected.defaultValue() != pref.theme.selected()) {
+  if (baseTheme != pref.theme.selected()) {
     try {
       backward.copyingStyles();
       loadAll(pref.theme.selected(), &backward);
@@ -420,14 +421,14 @@ void SkinTheme::onRegenerateTheme()
       LOG("THEME: Error loading user-theme: %s\n", e.what());
 
       // Load default theme again
-      loadAll(pref.theme.selected.defaultValue());
+      loadAll(baseTheme);
 
       if (ui::get_theme())
         Console::showException(e);
 
       // We can continue, as we've already loaded the default theme
       // anyway. Here we restore the setting to its default value.
-      pref.theme.selected(pref.theme.selected.defaultValue());
+      pref.theme.selected(baseTheme);
     }
   }
 }
